@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图形编程网页版中文_在线可视化编程平台_零安装算法绘图</title>
+<meta name="description" content="图形编程网页版中文是面向算法与创意绘图的在线平台，支持浏览器内图形编程、实时预览、作品分享与零安装学习，适合学生、教师与开发者使用。">
+<meta name="keywords" content="图形编程网页版中文,在线图形编程,可视化编程,算法绘图,创意编程">
+<meta name="theme-color" content="#14313f">
+<link rel="canonical" href="https://www.tuxingbiancheng.cn/">
+<meta property="og:title" content="图形编程网页版中文_在线可视化编程平台_零安装算法绘图">
+<meta property="og:description" content="浏览器内即可运行的图形编程网页版中文平台，实时预览、作品分享、零安装学习，覆盖几何绘图、动画与数据可视化。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --ink:#14283a;
+  --ink-soft:#40586d;
+  --brand:#1f6f8b;
+  --brand-deep:#14313f;
+  --accent:#e0714a;
+  --accent-soft:#f3b39a;
+  --bg:#f2f6f8;
+  --card:#ffffff;
+  --line:#d9e3e9;
+  --radius:16px;
+  --shadow:0 10px 28px rgba(20,49,63,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand-deep);color:#fff;padding:10px 16px;border-radius:0 0 8px 0;z-index:99}
+.skip:focus{left:0}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(242,246,248,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{
+  font-size:1.15rem;font-weight:800;letter-spacing:.5px;
+  color:var(--brand-deep);display:flex;align-items:center;gap:.5rem;
+}
+.logo span.mark{
+  width:28px;height:28px;border-radius:9px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:inline-block;flex:none;
+}
+.nav-toggle{
+  margin-left:auto;display:none;border:1px solid var(--line);background:#fff;
+  border-radius:10px;padding:.45rem .8rem;font-size:.95rem;color:var(--brand-deep);cursor:pointer;
+}
+nav#mainnav{margin-left:auto}
+nav#mainnav ul{display:flex;gap:1.1rem;list-style:none;margin:0;padding:0}
+nav#mainnav a{color:var(--ink-soft);font-weight:600;font-size:.95rem;padding:.25rem 0;border-bottom:2px solid transparent}
+nav#mainnav a:hover,nav#mainnav a:focus{color:var(--brand-deep);border-bottom-color:var(--accent);text-decoration:none}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;color:#eaf4f8;
+  background:
+    radial-gradient(circle at 82% 18%,rgba(224,113,74,.42),transparent 46%),
+    radial-gradient(circle at 12% 78%,rgba(31,111,139,.55),transparent 52%),
+    linear-gradient(160deg,#10262f 0%,#174455 58%,#1f6f8b 100%);
+  padding:clamp(2.6rem,7vw,5rem) 0 clamp(2.2rem,6vw,3.6rem);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center}
+.hero h1{font-size:clamp(1.7rem,4.4vw,2.7rem);line-height:1.3;margin:.2rem 0 .9rem;letter-spacing:.5px}
+.hero h1 em{font-style:normal;color:var(--accent-soft)}
+.hero p.lead{font-size:clamp(.98rem,2vw,1.08rem);color:#cfe3ec;margin:0 0 1.5rem;max-width:34em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.4rem}
+.btn{
+  display:inline-block;border-radius:999px;padding:.72rem 1.5rem;font-weight:700;font-size:.96rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.primary:hover{background:#d2603a;transform:translateY(-2px);box-shadow:0 8px 20px rgba(224,113,74,.35);text-decoration:none}
+.btn.ghost{background:rgba(255,255,255,.06);color:#eaf4f8;border-color:rgba(234,244,248,.4)}
+.btn.ghost:hover{background:rgba(255,255,255,.16);transform:translateY(-2px);text-decoration:none}
+.hero-badges{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0;padding:0}
+.hero-badges li{
+  font-size:.8rem;padding:.3rem .75rem;border-radius:999px;
+  background:rgba(234,244,248,.1);border:1px solid rgba(234,244,248,.22);
+}
+.hero-visual{
+  background:rgba(11,32,42,.55);border:1px solid rgba(234,244,248,.2);
+  border-radius:22px;padding:1rem;box-shadow:0 20px 50px rgba(6,20,28,.45);
+}
+.hero-visual .bar{display:flex;gap:.4rem;margin-bottom:.8rem}
+.hero-visual .bar i{width:10px;height:10px;border-radius:50%;background:#3b5a68;display:block}
+.hero-visual .bar i:first-child{background:var(--accent)}
+.hero-visual code{
+  display:block;white-space:pre-wrap;font-family:"SFMono-Regular",Consolas,Menlo,monospace;
+  font-size:.82rem;line-height:1.85;color:#bfe0ec;
+}
+.hero-visual code b{color:var(--accent-soft);font-weight:600}
+
+/* sections */
+section{padding:clamp(2.4rem,6vw,4rem) 0}
+.section-head{max-width:52em;margin-bottom:1.8rem}
+.section-head .kicker{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:1.5px;color:var(--brand);
+  background:#e2eef3;border-radius:999px;padding:.25rem .8rem;margin-bottom:.7rem;
+}
+h2{font-size:clamp(1.3rem,3vw,1.85rem);line-height:1.35;margin:.1rem 0 .7rem;color:var(--brand-deep)}
+h3{font-size:1.06rem;margin:0 0 .5rem;color:var(--brand-deep)}
+p{margin:0 0 1rem}
+.muted{color:var(--ink-soft)}
+
+/* cards */
+.grid{display:grid;gap:1.2rem}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.35rem;box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(20,49,63,.16);border-color:#c3d7e0}
+.card .num{
+  width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:800;
+  background:linear-gradient(135deg,#dcecf2,#eef5f8);color:var(--brand);margin-bottom:.7rem;font-size:.9rem;
+}
+.card p:last-child{margin-bottom:0}
+
+/* feature band */
+.band{background:#e7f0f4;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* filters */
+.toolbar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1.2rem}
+.search{
+  display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:.4rem .5rem .4rem 1rem;flex:1 1 260px;max-width:380px;
+}
+.search input{border:0;outline:0;font-size:.95rem;flex:1;color:var(--ink);background:transparent;min-width:0}
+.search button{border-radius:999px;padding:.42rem 1rem;font-size:.85rem}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.tag{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:999px;
+  padding:.34rem .9rem;font-size:.85rem;cursor:pointer;transition:all .18s ease;font-weight:600;
+}
+.tag:hover{border-color:var(--brand);color:var(--brand)}
+.tag[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.result-line{font-size:.88rem;color:var(--ink-soft);margin:0 0 1rem}
+.result-line strong{color:var(--brand-deep)}
+.empty{
+  display:none;text-align:center;padding:2rem 1rem;border:1px dashed var(--line);
+  border-radius:var(--radius);background:#fff;color:var(--ink-soft);
+}
+.empty.show{display:block}
+
+/* work cards */
+.work{display:flex;flex-direction:column;overflow:hidden;padding:0}
+.work .thumb{
+  aspect-ratio:16/9;background:linear-gradient(135deg,#1f6f8b,#14313f);
+  display:grid;place-items:center;color:#d7ecf4;font-weight:700;letter-spacing:1px;font-size:.9rem;
+  position:relative;
+}
+.work .thumb::after{
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 8px,transparent 8px 16px);
+}
+.work .body{padding:1.15rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
+.work .meta{font-size:.8rem;color:var(--ink-soft);display:flex;gap:.6rem;flex-wrap:wrap}
+.work .meta span{background:#eef4f7;border-radius:999px;padding:.12rem .65rem}
+.work h3{margin:0}
+.work .actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:auto;padding-top:.5rem}
+.mini{
+  display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);background:#fff;
+  border-radius:999px;padding:.34rem .85rem;font-size:.82rem;font-weight:600;color:var(--ink-soft);cursor:pointer;
+  transition:all .18s ease;
+}
+.mini:hover{border-color:var(--brand);color:var(--brand)}
+.mini.liked{background:#fdf0ea;border-color:var(--accent);color:#c9562f}
+.mini.saved{background:#e6f1f6;border-color:var(--brand);color:var(--brand-deep)}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.75rem;overflow:hidden}
+.faq-item button{
+  width:100%;text-align:left;background:transparent;border:0;padding:1rem 1.15rem;font-size:1rem;
+  font-weight:700;color:var(--brand-deep);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-item button .ico{color:var(--accent);font-weight:800;transition:transform .2s ease;flex:none}
+.faq-item.open button .ico{transform:rotate(45deg)}
+.faq-panel{max-height:0;overflow:hidden;transition:max-height .28s ease}
+.faq-panel p{padding:0 1.15rem 1.05rem;margin:0;color:var(--ink-soft);font-size:.95rem}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;list-style:none;margin:0;padding:0}
+.stats li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.1rem;text-align:center}
+.stats b{display:block;font-size:clamp(1.3rem,3vw,1.8rem);color:var(--brand-deep);line-height:1.2}
+.stats span{font-size:.85rem;color:var(--ink-soft)}
+
+/* quote */
+.quote{
+  background:linear-gradient(135deg,#14313f,#1f6f8b);color:#e7f2f7;border-radius:22px;
+  padding:clamp(1.6rem,4vw,2.6rem);display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:center;
+}
+.quote p{font-size:clamp(1rem,2.2vw,1.2rem);margin:0;max-width:40em}
+.quote .who{font-size:.85rem;color:#b7d5e2;margin-top:.6rem;display:block}
+.quote .btn{white-space:nowrap}
+
+/* footer */
+footer.site{background:#10262f;color:#b9cfd9;padding:2.6rem 0 1.4rem;margin-top:0}
+footer.site .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.8rem}
+footer.site h4{color:#eaf4f8;margin:0 0 .7rem;font-size:1rem}
+footer.site ul{list-style:none;margin:0;padding:0}
+footer.site li{margin-bottom:.4rem;font-size:.9rem}
+footer.site a{color:#b9cfd9}
+footer.site a:hover{color:#fff}
+footer.site .copy{
+  border-top:1px solid rgba(185,207,217,.22);margin-top:1.8rem;padding-top:1rem;
+  font-size:.82rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+}
+
+/* toast & back to top */
+#toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,20px);
+  background:#14313f;color:#eaf4f8;padding:.7rem 1.3rem;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:80;box-shadow:0 10px 26px rgba(0,0,0,.28);
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#totop{
+  position:fixed;right:1.4rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;z-index:70;
+  box-shadow:0 10px 24px rgba(20,49,63,.3);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .2s ease;
+}
+#totop.show{opacity:1;pointer-events:auto}
+#totop:hover{transform:translateY(-3px);background:var(--brand-deep)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  footer.site .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex;align-items:center;gap:.4rem}
+  nav#mainnav{margin-left:0;flex-basis:100%;display:none}
+  nav#mainnav.open{display:block;padding-top:.6rem}
+  nav#mainnav ul{flex-direction:column;gap:.2rem}
+  nav#mainnav a{display:block;padding:.6rem .2rem;border-bottom:1px solid var(--line)}
+  .nav-bar{flex-wrap:wrap}
+  .g3,.g2{grid-template-columns:1fr}
+  .quote{grid-template-columns:1fr}
+  footer.site .fgrid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <div class="logo"><span class="mark" aria-hidden="true"></span>图形编程网页版中文</div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainnav">☰ 菜单</button>
+    <nav id="mainnav" aria-label="主导航">
+      <ul>
+        <li><a href="#why">平台价值</a></li>
+        <li><a href="#works">作品广场</a></li>
+        <li><a href="#learn">学习路径</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 id="heroTitle">图形编程网页版中文，<em>打开浏览器就能画</em></h1>
+        <p class="lead">从几何图形、分形图案到粒子动画与数据可视化，用中文界面完成全部创作。无需安装、无需配置环境，代码与画面左右并置，改一行立即可见。</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#works">浏览开源作品</a>
+          <a class="btn ghost" href="#learn">查看学习路径</a>
+        </div>
+        <ul class="hero-badges">
+          <li>零安装 · 云端运行</li>
+          <li>中文文档与示例</li>
+          <li>作品一键分享</li>
+          <li>移动端可编辑</li>
+        </ul>
+      </div>
+      <div class="hero-visual" aria-label="在线图形编程代码示例">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <code>// 在画布上绘制旋转花瓣
+<b>for</b> (let i = 0; i &lt; 24; i++) {
+  rotate(i * 15);
+  fill(hsl(i * 15, 70%, 60%));
+  petal(120, 40);
+  stroke(255, 255, 255, 90);
+}
+// 修改数字，画面即时变化</code>
+      </div>
+    </div>
+  </section>
+
+  <section id="why" class="band" aria-labelledby="whyTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">平台价值</span>
+        <h2 id="whyTitle">为什么选择图形编程网页版中文</h2>
+        <p class="muted">我们把「看得见结果」作为学习图形编程的第一步。所有环节都在浏览器中完成，从写下第一行坐标，到导出一张属于自己的图形作品，中间不需要切换任何软件。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <div class="num">01</div>
+          <h3>即时渲染，所见即所得</h3>
+          <p>代码保存的瞬间，画布同步更新。坐标、颜色、角度、透明度等参数都可以直接拖动滑块调整，帮助初学者建立「代码 → 图形」的直觉联系。</p>
+        </article>
+        <article class="card">
+          <div class="num">02</div>
+          <h3>中文界面与全中文文档</h3>
+          <p>函数名、错误提示、示例注释与教程全部中文化，降低阅读门槛。即使不熟悉英文术语，也能顺畅完成绘图、动画与交互逻辑的编写。</p>
+        </article>
+        <article class="card">
+          <div class="num">03</div>
+          <h3>跨设备连续创作</h3>
+          <p>作品自动保存在云端，换一台电脑、平板或手机打开链接，坐标和图层都在。通勤路上继续调试的思路，回到工位可以马上接着写。</p>
+        </article>
+        <article class="card">
+          <div class="num">04</div>
+          <h3>作品可直接分享</h3>
+          <p>每个作品都有独立地址，发到学习群或课堂投影就能实时运行。教师可以基于同一份代码布置变式任务，学生提交自己修改后的版本。</p>
+        </article>
+        <article class="card">
+          <div class="num">05</div>
+          <h3>语法友好，错误可读</h3>
+          <p>报错信息会指出具体行号，并用中文说明常见原因，例如括号未闭合、参数超出范围。对新手而言，这种提示比堆叠的英文堆栈更易处理。</p>
+        </article>
+        <article class="card">
+          <div class="num">06</div>
+          <h3>轻量运行，不吃配置</h3>
+          <p>页面按需加载渲染模块，普通办公本和入门平板也能流畅运行中等规模的图形程序，降低教室与机房的硬件门槛。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="works" aria-labelledby="worksTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">作品广场</span>
+        <h2 id="worksTitle">图形编程网页版中文精选作品</h2>
+        <p class="muted">筛选正在学习或关注的图形方向，查看真实可运行的示例。点击标签切换分类，也可以直接输入关键词搜索作品名称与说明。</p>
+      </div>
+
+      <div class="toolbar">
+        <label class="search" for="searchInput">
+          <span class="sr-only" style="position:absolute;left:-9999px">搜索作品</span>
+          <input id="searchInput" type="search" placeholder="搜索作品名称或标签，例如：分形、粒子" autocomplete="off">
+          <button class="btn primary" type="button" id="searchBtn">搜索</button>
+        </label>
+        <div class="tags" role="group" aria-label="作品分类筛选">
+          <button class="tag" type="button" data-cat="all" aria-pressed="true">全部</button>
+          <button class="tag" type="button" data-cat="几何" aria-pressed="false">几何图形</button>
+          <button class="tag" type="button" data-cat="分形" aria-pressed="false">分形图案</button>
+          <button class="tag" type="button" data-cat="动画" aria-pressed="false">粒子动画</button>
+          <button class="tag" type="button" data-cat="数据" aria-pressed="false">数据可视化</button>
+        </div>
+      </div>
+      <p class="result-line" id="resultLine" aria-live="polite">当前共展示 <strong>6</strong> 个作品</p>
+
+      <div class="grid g3" id="workGrid">
+        <article class="card work" data-cat="几何" data-keywords="旋转花瓣 几何 对称">
+          <div class="thumb" aria-hidden="true">几何 · 旋转对称</div>
+          <div class="body">
+            <div class="meta"><span>几何图形</span><span>入门</span></div>
+            <h3>二十四瓣旋转花园</h3>
+            <p class="muted">用循环与旋转变换叠加花瓣路径，通过调整步长与色相偏移，观察对称图形如何逐层生长。</p>
+            <div class="actions">
+              <button class="mini like-btn" type="button" data-count="128">♡ 点赞 <b>128</b></button>
+              <button class="mini save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="mini copy-btn" type="button" data-url="https://www.tuxingbiancheng.cn/work/petals">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card work" data-cat="分形" data-keywords="分形树 递归 自然 树">
+          <div class="thumb" aria-hidden="true">分形 · 递归结构</div>
+          <div class="body">
+            <div class="meta"><span>分形图案</span><span>进阶</span></div>
+            <h3>递归分形树</h3>
+            <p class="muted">通过递归调用与角度微调模拟枝干生长，结合随机长度让每一棵树都略有不同，适合理解递归与自相似。</p>
+            <div class="actions">
+              <button class="mini like-btn" type="button" data-count="96">♡ 点赞 <b>96</b></button>
+              <button class="mini save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="mini copy-btn" type="button" data-url="https://www.tuxingbiancheng.cn/work/fractal-tree">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card work" data-cat="动画" data-keywords="粒子 动画 流场 运动">
+          <div class="thumb" aria-hidden="true">动画 · 粒子流场</div>
+          <div class="body">
+            <div class="meta"><span>粒子动画</span><span>进阶</span></div>
+            <h3>粒子流场与风力模拟</h3>
+            <p class="muted">使用向量场驱动数千个粒子，粒子沿曲线流动并留下轨迹，拖动鼠标可改变风向，实时观察整体形态变化。</p>
+            <div class="actions">
+              <button class="mini like-btn" type="button" data-count="213">♡ 点赞 <b>213</b></button>
+              <button class="mini save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="mini copy-btn" type="button" data-url="https://www.tuxingbiancheng.cn/work/particle-flow">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card work" data-cat="数据" data-keywords="数据 可视化 图表 柱状">
+          <div class="thumb" aria-hidden="true">数据 · 动态图表</div>
+          <div class="body">
+            <div class="meta"><span>数据可视化</span><span>入门</span></div>
+            <h3>可交互动画柱状图</h3>
+            <p class="muted">读取一组季度数据并绘制带过渡动画的柱状图，鼠标悬停显示数值，适合用于课程汇报与数据叙事练习。</p>
+            <div class="actions">
+              <button class="mini like-btn" type="button" data-count="74">♡ 点赞 <b>74</b></button>
+              <button class="mini save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="mini copy-btn" type="button" data-url="https://www.tuxingbiancheng.cn/work/bar-chart">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card work" data-cat="分形" data-keywords="曼德博 集合 分形 迭代">
+          <div class="thumb" aria-hidden="true">分形 · 迭代集合</div>
+          <div class="body">
+            <div class="meta"><span>分形图案</span><span>高阶</span></div>
+            <h3>曼德博集合缩放器</h3>
+            <p class="muted">在画布上逐像素迭代复平面，支持鼠标框选放大，帮助理解复数运算与无限缩放背后的数学结构。</p>
+            <div class="actions">
+              <button class="mini like-btn" type="button" data-count="165">♡ 点赞 <b>165</b></button>
+              <button class="mini save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="mini copy-btn" type="button" data-url="https://www.tuxingbiancheng.cn/work/mandelbrot">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card work" data-cat="几何" data-keywords="万花尺 几何 曲线 图案">
+          <div class="thumb" aria-hidden="true">几何 · 曲线轨迹</div>
+          <div class="body">
+            <div class="meta"><span>几何图形</span><span>入门</span></div>
+            <h3>电子万花尺曲线</h3>
+            <p class="muted">用两个圆的滚动关系生成内旋轮线，调整半径比即可得到不同密度的曲线，是把三角方程变成图案的经典练习。</p>
+            <div class="actions">
+              <button class="mini like-btn" type="button" data-count="88">♡ 点赞 <b>88</b></button>
+              <button class="mini save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="mini copy-btn" type="button" data-url="https://www.tuxingbiancheng.cn/work/spirograph">复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="empty" id="emptyState">没有找到匹配的作品，试试更换关键词，或切换到「全部」分类。</p>
+    </div>
+  </section>
+
+  <section id="learn" class="band" aria-labelledby="learnTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">学习路径</span>
+        <h2 id="learnTitle">从零到独立创作的四个阶段</h2>
+        <p class="muted">图形编程网页版中文把学习拆成可验证的小步骤：每一阶段都配有一个能跑起来的作品目标，完成后即可进入下一阶段。</p>
+      </div>
+
+      <div class="grid g2">
+        <article class="card">
+          <h3>阶段一：坐标与基本图形</h3>
+          <p>先认识画布坐标系、点的位置与颜色设置，尝试画出一条直线、一个矩形和一个圆。目标是让图形落在你预期的位置上，建立对坐标数值的敏感度。</p>
+        </article>
+        <article class="card">
+          <h3>阶段二：变换与循环</h3>
+          <p>引入平移、旋转与缩放，再用循环重复调用，观察简单的元素如何组合成复杂而有序的图案，例如放射状条纹与同心圆阵列。</p>
+        </article>
+        <article class="card">
+          <h3>阶段三：动画与时间</h3>
+          <p>把时间作为变量传入绘制逻辑，让图形随帧变化。学习控制速度、缓动与状态保持，做出流畅的呼吸效果与周期性轨迹。</p>
+        </article>
+        <article class="card">
+          <h3>阶段四：交互与数据</h3>
+          <p>接入鼠标与触摸事件，让用户的动作影响画面；再把一组真实数据映射为长度、颜色或位置，完成可讲解、可演示的可视化作品。</p>
+        </article>
+      </div>
+
+      <ul class="stats" style="margin-top:1.6rem">
+        <li><b>4</b><span>学习阶段</span></li>
+        <li><b>120+</b><span>中文示例</span></li>
+        <li><b>38</b><span>可筛选作品方向</span></li>
+        <li><b>0</b><span>安装步骤</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="sceneTitle">
+    <div class="wrap quote">
+      <div>
+        <h2 id="sceneTitle" style="color:#fff;margin-top:0">在课堂与项目里，它同样好用</h2>
+        <p>一节四十五分钟的图形课，可以把时间全部留给思考：教师分享一个作品链接，学生直接改参数、改循环、改颜色，画布立刻反馈结果；讨论从「为什么图形长这样」开始，而不是等软件装好。项目团队也能用它快速验证视觉概念，把想法变成可运行的草图。</p>
+        <span class="who">—— 图形编程网页版中文 教学支持组</span>
+      </div>
+      <a class="btn primary" href="#contact">预约讲解</a>
+    </div>
+  </section>
+
+  <section id="faq" class="band" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">常见问题</span>
+        <h2 id="faqTitle">关于图形编程网页版中文的问答</h2>
+        <p class="muted">以下是使用过程中最常被问到的问题，点击标题即可展开查看回答。</p>
+      </div>
+
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button type="button" aria-expanded="false">需要先掌握一门编程语言吗？<span class="ico" aria-hidden="true">+</span></button>
+          <div class="faq-panel"><p>不需要。平台提供面向图形绘制的中文语法说明与循序渐进示例，从坐标与颜色这类基础概念讲起，跟着阶段目标练习即可，具备基础变量与循环概念就足以开始。</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" aria-expanded="false">手机上可以写图形编程吗？<span class="ico" aria-hidden="true">+</span></button>
+          <div class="faq-panel"><p>可以。移动端界面针对触屏做了折叠与放大处理，编辑器与画布上下排列，常用参数提供滑块输入，阅读代码与简单修改都比较顺畅。</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" aria-expanded="false">作品会被别人看到吗？<span class="ico" aria-hidden="true">+</span></button>
+          <div class="faq-panel"><p>作品默认为个人可见，只有当你主动复制分享链接或提交到作品广场后，其他人才可以访问。你可以随时调整作品的公开状态。</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" aria-expanded="false">运行速度受什么影响？<span class="ico" aria-hidden="true">+</span></button>
+          <div class="faq-panel"><p>主要取决于每帧绘制的元素数量与画布分辨率。粒子数量较大时，适当降低分辨率或减少每帧更新次数，可以明显提升流畅度。</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" aria-expanded="false">能否导出图形或动画？<span class="ico" aria-hidden="true">+</span></button>
+          <div class="faq-panel"><p>支持将当前画面导出为图片，也可以记录一段动画并输出为可播放文件，方便放进课件、报告或社交平台。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contactTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">联系我们</span>
+        <h2 id="contactTitle">让图形编程网页版中文陪你完成下一个作品</h2>
+        <p class="muted">无论你是在准备一节图形编程课、希望给团队搭建可视化演示，还是仅仅想画一张属于自己的图案，都可以先试用，再与我们交流。</p>
+      </div>
+      <div class="grid g2">
+        <article class="card">
+          <h3>教学与课程合作</h3>
+          <p>提供面向中学与高校的图形编程课程包，包含分阶段任务单、示例代码与课堂演示链接，可按课时自由拆分。</p>
+          <p class="muted">邮箱：edu@tuxingbiancheng.cn</p>
+        </article>
+        <article class="card">
+          <h3>问题反馈与建议</h3>
+          <p>遇到渲染异常、示例无法运行或中文说明表述不清的情况，欢迎附上作品链接与设备信息反馈，我们会逐条跟进处理。</p>
+          <p class="muted">工作时间：周一至周五 9:30–18:00</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <h4>图形编程网页版中文</h4>
+        <p style="font-size:.9rem;margin:0">在浏览器内完成图形绘制、动画与可视化的中文创作平台，让算法变成看得见的画面。</p>
+      </div>
+      <div>
+        <h4>快捷导航</h4>
+        <ul>
+          <li><a href="#why">平台价值</a></li>
+          <li><a href="#works">作品广场</a></li>
+          <li><a href="#learn">学习路径</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>相关关键词</h4>
+        <ul>
+          <li>在线图形编程</li>
+          <li>可视化编程学习</li>
+          <li>算法绘图示例</li>
+          <li>零安装创意编程</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 图形编程网页版中文 · 保留所有权利</span>
+      <span>关键词：图形编程网页版中文</span>
+    </div>
+  </div>
+</footer>
+
+<button id="totop" type="button" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainnav = document.getElementById('mainnav');
+  navToggle.addEventListener('click', function(){
+    var open = mainnav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainnav.addEventListener('click', function(e){
+    if (e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainnav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 筛选 + 搜索 */
+  var tags = Array.prototype.slice.call(document.querySelectorAll('.tag'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#workGrid .work'));
+  var searchInput = document.getElementById('searchInput');
+  var searchBtn = document.getElementById('searchBtn');
+  var resultLine = document.getElementById('resultLine');
+  var emptyState = document.getElementById('emptyState');
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var catOk = (currentCat === 'all') || (card.dataset.cat === currentCat);
+      var text = (card.textContent + ' ' + (card.dataset.keywords || '')).toLowerCase();
+      var qOk = !q || text.indexOf(q) !== -1;
+      var ok = catOk && qOk;
+      card.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    resultLine.innerHTML = '当前共展示 <strong>' + shown + '</strong> 个作品';
+    emptyState.classList.toggle('show', shown === 0);
+  }
+
+  tags.forEach(function(tag){
+    tag.addEventListener('click', function(){
+      tags.forEach(function(t){ t.setAttribute('aria-pressed','false'); });
+      tag.setAttribute('aria-pressed','true');
+      currentCat = tag.dataset.cat;
+      applyFilter();
+    });
+  });
+  searchBtn.addEventListener('click', applyFilter);
+  searchInput.addEventListener('input', applyFilter);
+  searchInput.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); applyFilter(); }
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var box = btn.querySelector('b');
+      var n = parseInt(box.textContent, 10);
+      var liked = btn.classList.toggle('liked');
+      box.textContent = liked ? n + 1 : n - 1;
+      if (liked) showToast('已点赞，感谢支持');
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+      btn.classList.toggle('saved', !on);
+      btn.textContent = on ? '☆ 收藏' : '★ 已收藏';
+      showToast(on ? '已取消收藏' : '已加入收藏夹');
+    });
+  });
+
+  /* 复制链接 */
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var url = btn.dataset.url || location.href;
+      function done(){ showToast('作品链接已复制到剪贴板'); }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(done, fallback);
+      } else {
+        fallback();
+      }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch(e){ showToast('复制失败，请手动复制：' + url); }
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('#faqList .faq-item').forEach(function(item){
+    var btn = item.querySelector('button');
+    var panel = item.querySelector('.faq-panel');
+    btn.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0px';
+    });
+  });
+
+  /* 回到顶部 */
+  var totop = document.getElementById('totop');
+  window.addEventListener('scroll', function(){
+    totop.classList.toggle('show', window.scrollY > 480);
+  }, {passive:true});
+  totop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.tuxingbiancheng.cn/#website",
+      "url": "https://www.tuxingbiancheng.cn/",
+      "name": "图形编程网页版中文",
+      "inLanguage": "zh-CN",
+      "description": "面向算法与创意绘图的在线图形编程网页版中文平台，支持实时预览、作品分享与零安装学习。"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.tuxingbiancheng.cn/#org",
+      "name": "图形编程网页版中文",
+      "url": "https://www.tuxingbiancheng.cn/",
+      "email": "edu@tuxingbiancheng.cn",
+      "areaServed": "CN"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "需要先掌握一门编程语言吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不需要。平台提供中文语法说明与循序渐进示例，从坐标与颜色等基础概念讲起，具备基础变量与循环概念即可开始。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "手机上可以写图形编程吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。移动端编辑器与画布上下排列，常用参数提供滑块输入，支持阅读代码与简单修改。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "能否导出图形或动画？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "支持将当前画面导出为图片，也可以记录一段动画并输出为可播放文件。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>

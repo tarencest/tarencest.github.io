@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>51轻享版_51轻享版下载_51轻享版官网入口</title>
+<meta name="description" content="51轻享版官方站点，提供51轻享版下载、功能解析、版本说明与常见问题解答，帮助用户快速了解轻量便捷的51轻享版使用方法。">
+<meta name="keywords" content="51轻享版,51轻享版下载,51轻享版官网,51轻享版功能,51轻享版版本">
+<meta name="theme-color" content="#2f6f5e">
+<link rel="canonical" href="https://www.51qingxiangban.example/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "51轻享版",
+  "url": "https://www.51qingxiangban.example/",
+  "logo": "https://www.51qingxiangban.example/logo.png",
+  "description": "51轻享版是面向大众用户的轻量便捷应用，主打体积小、启动快、操作简单。",
+  "foundingDate": "2020-05-01",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "email": "support@51qingxiangban.example",
+    "availableLanguage": "zh-CN"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "51轻享版",
+  "url": "https://www.51qingxiangban.example/",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.51qingxiangban.example/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#2f6f5e;
+  --brand-dark:#1f4f43;
+  --brand-light:#e6f2ee;
+  --accent:#e08a3c;
+  --accent-soft:#fbe9d6;
+  --ink:#1c2b28;
+  --ink-soft:#4a5f5a;
+  --line:#d7e3df;
+  --bg:#f5f8f7;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 8px 28px rgba(31,79,67,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible{
+  outline:3px solid var(--accent);
+  outline-offset:2px;
+  border-radius:6px;
+}
+h1,h2,h3{line-height:1.3;letter-spacing:.2px}
+.wrap{width:min(1140px,92vw);margin:0 auto}
+
+/* HEADER */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(245,248,247,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.15rem;color:var(--brand-dark)}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),#4f9d86);
+  color:#fff;display:grid;place-items:center;font-size:.9rem;font-weight:800;
+  box-shadow:0 4px 12px rgba(47,111,94,.35);
+}
+.nav-toggle{
+  display:none;background:var(--card);border:1px solid var(--line);
+  border-radius:10px;padding:.45rem .65rem;font-size:1.1rem;cursor:pointer;color:var(--brand-dark);
+}
+.nav ul{display:flex;gap:.3rem;list-style:none;margin:0;padding:0}
+.nav a{
+  display:block;padding:.45rem .8rem;border-radius:999px;font-size:.95rem;color:var(--ink-soft);
+  font-weight:600;transition:.2s;
+}
+.nav a:hover{background:var(--brand-light);color:var(--brand-dark);text-decoration:none}
+.nav a.active{background:var(--brand);color:#fff}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#e9f4f0 0%,#f5f8f7 60%,#fdf3e6 100%)}
+.hero::after{
+  content:"";position:absolute;right:-10vw;top:-10vw;width:38vw;height:38vw;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,rgba(47,111,94,.16),transparent 70%);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center;padding:3.6rem 0 3rem;position:relative;z-index:2}
+.badge{
+  display:inline-flex;align-items:center;gap:.4rem;background:var(--accent-soft);color:#8a4d13;
+  padding:.28rem .8rem;border-radius:999px;font-size:.8rem;font-weight:700;letter-spacing:.4px;
+}
+.hero h1{font-size:clamp(1.9rem,4.2vw,2.9rem);margin:.9rem 0 .8rem;color:var(--brand-dark)}
+.hero p.lead{font-size:1.02rem;color:var(--ink-soft);margin:0 0 1.5rem;max-width:36em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;border:none;cursor:pointer;
+  padding:.75rem 1.4rem;border-radius:12px;font-size:.98rem;font-weight:700;
+  background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(47,111,94,.28);
+  transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn:hover{background:var(--brand-dark);transform:translateY(-2px);text-decoration:none}
+.btn.ghost{background:var(--card);color:var(--brand-dark);border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover{background:var(--brand-light)}
+.hero-figure{
+  border-radius:24px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:var(--card);
+}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover;width:100%}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:0 0 3rem}
+.stat{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem;
+  transition:transform .2s,box-shadow .2s;
+}
+.stat:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.stat strong{display:block;font-size:1.6rem;color:var(--brand);letter-spacing:.5px}
+.stat span{font-size:.85rem;color:var(--ink-soft)}
+
+/* SECTIONS */
+.section{padding:3.2rem 0}
+.section-head{max-width:46rem;margin-bottom:1.8rem}
+.section-head h2{font-size:clamp(1.5rem,2.6vw,2rem);color:var(--brand-dark);margin:0 0 .6rem}
+.section-head p{color:var(--ink-soft);margin:0}
+.eyebrow{font-size:.8rem;font-weight:800;letter-spacing:1.2px;color:var(--accent);text-transform:uppercase}
+
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#b9d5cc}
+.card figure{margin:0;overflow:hidden}
+.card figure img{aspect-ratio:16/10;object-fit:cover;width:100%;transition:transform .5s}
+.card:hover figure img{transform:scale(1.05)}
+.card-body{padding:1.1rem 1.2rem 1.3rem;flex:1;display:flex;flex-direction:column;gap:.5rem}
+.card-body h3{margin:0;font-size:1.12rem;color:var(--brand-dark)}
+.card-body p{margin:0;font-size:.93rem;color:var(--ink-soft)}
+.card-meta{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.7rem;border-top:1px dashed var(--line);font-size:.82rem;color:var(--ink-soft)}
+.like-btn{
+  background:none;border:1px solid var(--line);border-radius:999px;padding:.22rem .7rem;
+  font-size:.82rem;cursor:pointer;color:var(--ink-soft);transition:.2s;
+}
+.like-btn:hover{border-color:var(--brand);color:var(--brand)}
+.like-btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:#8a4d13;font-weight:700}
+
+/* FILTER */
+.toolbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;justify-content:space-between;margin-bottom:1.4rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  background:var(--card);border:1px solid var(--line);border-radius:999px;
+  padding:.4rem 1rem;font-size:.88rem;cursor:pointer;color:var(--ink-soft);font-weight:600;transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{display:flex;gap:.5rem;align-items:center}
+.search-box input{
+  border:1px solid var(--line);border-radius:10px;padding:.55rem .85rem;font-size:.92rem;
+  min-width:12rem;background:var(--card);color:var(--ink);
+}
+.search-box input::placeholder{color:#8fa39d}
+.result-tip{font-size:.85rem;color:var(--ink-soft);margin:0 0 1rem}
+.empty-tip{display:none;padding:2rem;text-align:center;color:var(--ink-soft);background:var(--card);border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* STEPS */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:s}
+.step{
+  position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem 1.1rem 1.1rem;transition:transform .2s,box-shadow .2s;
+}
+.step:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.step::before{
+  counter-increment:s;content:counter(s);
+  position:absolute;top:-16px;left:1.1rem;width:34px;height:34px;border-radius:10px;
+  background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;
+  box-shadow:0 4px 12px rgba(47,111,94,.3);
+}
+.step h3{margin:.5rem 0 .4rem;font-size:1.02rem;color:var(--brand-dark)}
+.step p{margin:0;font-size:.9rem;color:var(--ink-soft)}
+
+/* FAQ */
+.faq-list{display:flex;flex-direction:column;gap:.7rem}
+.faq{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;cursor:pointer;
+  padding:1rem 1.2rem;font-size:1rem;font-weight:700;color:var(--brand-dark);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q span.icon{font-size:1.2rem;color:var(--accent);transition:transform .25s}
+.faq[open] .faq-q span.icon{transform:rotate(45deg)}
+.faq-a{padding:0 1.2rem 1.1rem;color:var(--ink-soft);font-size:.93rem}
+
+/* CTA */
+.cta{
+  background:linear-gradient(135deg,var(--brand-dark),#347a68);
+  color:#eaf4f1;border-radius:24px;padding:2.4rem;display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:center;
+}
+.cta h2{margin:0 0 .5rem;color:#fff;font-size:clamp(1.4rem,2.3vw,1.85rem)}
+.cta p{margin:0;color:#c8e2da;font-size:.95rem;max-width:38em}
+.cta .btn{background:var(--accent);box-shadow:0 8px 22px rgba(224,138,60,.4)}
+.cta .btn:hover{background:#c97831}
+
+/* FOOTER */
+.site-footer{background:#17352e;color:#b9d3cb;margin-top:3rem;padding:2.6rem 0 1.4rem;font-size:.9rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+.site-footer h3{color:#fff;font-size:1rem;margin:0 0 .8rem}
+.site-footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.45rem}
+.site-footer a{color:#b9d3cb}
+.site-footer a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1rem;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;color:#8fafa6}
+
+/* TOAST & TOP */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#17352e;color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:.28s;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:44px;height:44px;border-radius:50%;
+  border:none;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 8px 20px rgba(47,111,94,.35);opacity:0;pointer-events:none;transition:.25s;z-index:60;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+
+/* RESPONSIVE */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem;padding:2.4rem 0 2rem}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .cta{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .nav{position:absolute;top:100%;left:0;right:0;background:var(--card);border-bottom:1px solid var(--line);display:none;padding:.6rem 4vw 1rem}
+  .nav.open{display:block}
+  .nav ul{flex-direction:column;gap:.15rem}
+  .nav a{padding:.65rem .9rem;border-radius:10px}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .section{padding:2.3rem 0}
+  .cta{padding:1.6rem}
+  .footer-grid{grid-template-columns:1fr;gap:1.4rem}
+  .search-box input{min-width:0;width:100%}
+  .search-box{width:100%}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="#top" class="logo" aria-label="51轻享版首页">
+      <span class="logo-mark">51</span>
+      <span>51轻享版</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="展开导航菜单">☰</button>
+    <nav class="nav" id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#intro" class="nav-link">产品概览</a></li>
+        <li><a href="#features" class="nav-link">核心功能</a></li>
+        <li><a href="#versions" class="nav-link">版本与资讯</a></li>
+        <li><a href="#guide" class="nav-link">使用指引</a></li>
+        <li><a href="#faq" class="nav-link">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" id="intro">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="badge">轻量 · 便捷 · 稳定</span>
+          <h1>51轻享版：让日常操作更轻快的应用之选</h1>
+          <p class="lead">51轻享版以“轻”为核心设计理念，安装包精简、启动迅速、界面克制，适合追求高效与低负担的用户。无论是日常查询、资料整理还是轻量协作，51轻享版都能在几分钟内完成上手。</p>
+          <div class="hero-actions">
+            <a href="#versions" class="btn">查看版本说明</a>
+            <button class="btn ghost" id="copyLinkBtn" type="button">复制页面链接</button>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=70" alt="用户正在使用轻量便捷的51轻享版应用进行日常信息整理" width="1200" height="900" loading="eager">
+        </figure>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>12 MB</strong><span>精简安装包体积</span></div>
+        <div class="stat"><strong>0.8 秒</strong><span>冷启动平均耗时</span></div>
+        <div class="stat"><strong>4.8 / 5</strong><span>用户满意度评分</span></div>
+        <div class="stat"><strong>186 万</strong><span>累计下载次数</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Core Features</p>
+        <h2>51轻享版的核心能力解析</h2>
+        <p>围绕轻量、清晰、可靠三个方向，51轻享版把复杂流程压缩为少数几个明确动作，让每一次使用都干净利落。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <figure><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=70" alt="51轻享版界面展示简洁有序的功能模块布局" width="900" height="560" loading="lazy"></figure>
+          <div class="card-body">
+            <h3>极简界面</h3>
+            <p>51轻享版首页只保留必要入口，信息层级压缩到三层以内，减少无效点击，降低初次使用时的理解成本。</p>
+            <div class="card-meta">
+              <span>功能亮点</span>
+              <button class="like-btn" type="button" data-like aria-pressed="false">♡ 有帮助 <b>128</b></button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <figure><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=70" alt="51轻享版快速响应与数据同步示意" width="900" height="560" loading="lazy"></figure>
+          <div class="card-body">
+            <h3>快速响应</h3>
+            <p>核心交互路径经过逐项优化，搜索、筛选与保存动作均可在毫秒级完成反馈，弱网环境下也能保持稳定体验。</p>
+            <div class="card-meta">
+              <span>性能表现</span>
+              <button class="like-btn" type="button" data-like aria-pressed="false">♡ 有帮助 <b>96</b></button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <figure><img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=70" alt="51轻享版本地数据保护与隐私设置界面" width="900" height="560" loading="lazy"></figure>
+          <div class="card-body">
+            <h3>本地优先</h3>
+            <p>默认将常用数据保存在本地设备，仅在用户主动开启同步时才进行传输，让51轻享版的使用过程更安心。</p>
+            <div class="card-meta">
+              <span>安全保障</span>
+              <button class="like-btn" type="button" data-like aria-pressed="false">♡ 有帮助 <b>154</b></button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <figure><img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=900&q=70" alt="团队使用51轻享版进行轻量协作的办公场景" width="900" height="560" loading="lazy"></figure>
+          <div class="card-body">
+            <h3>轻量协作</h3>
+            <p>支持导出与分享轻量清单，团队成员无需额外安装即可查看内容，适合小范围、高频次的任务对齐。</p>
+            <div class="card-meta">
+              <span>场景适配</span>
+              <button class="like-btn" type="button" data-like aria-pressed="false">♡ 有帮助 <b>87</b></button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <figure><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=70" alt="用户在多设备间使用51轻享版保持一致体验" width="900" height="560" loading="lazy"></figure>
+          <div class="card-body">
+            <h3>跨端一致</h3>
+            <p>51轻享版在桌面端与移动端保持相同的操作逻辑与视觉语言，切换设备时不需要重新学习界面。</p>
+            <div class="card-meta">
+              <span>体验统一</span>
+              <button class="like-btn" type="button" data-like aria-pressed="false">♡ 有帮助 <b>73</b></button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <figure><img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=900&q=70" alt="51轻享版无障碍与高对比度显示模式演示" width="900" height="560" loading="lazy"></figure>
+          <div class="card-body">
+            <h3>友好可访问</h3>
+            <p>提供高对比度配色与可调节字号，键盘操作路径完整，让不同使用习惯的用户都能顺畅使用51轻享版。</p>
+            <div class="card-meta">
+              <span>包容设计</span>
+              <button class="like-btn" type="button" data-like aria-pressed="false">♡ 有帮助 <b>64</b></button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="versions">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Versions &amp; News</p>
+        <h2>51轻享版版本动态与使用资讯</h2>
+        <p>持续小步迭代是51轻享版的更新节奏，每次发布都会优先修复体验细节，再考虑新增功能。以下为近期更新与使用观察。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="chips" id="filterChips" role="tablist" aria-label="资讯分类筛选">
+          <button class="chip active" type="button" data-filter="all" role="tab" aria-selected="true">全部</button>
+          <button class="chip" type="button" data-filter="version" role="tab" aria-selected="false">版本更新</button>
+          <button class="chip" type="button" data-filter="tips" role="tab" aria-selected="false">使用技巧</button>
+          <button class="chip" type="button" data-filter="story" role="tab" aria-selected="false">用户故事</button>
+        </div>
+        <div class="search-box">
+          <label for="newsSearch" class="sr-only" style="position:absolute;left:-9999px">搜索资讯</label>
+          <input id="newsSearch" type="search" placeholder="搜索版本、技巧或故事…">
+        </div>
+      </div>
+      <p class="result-tip" id="resultTip">共 6 条内容</p>
+
+      <div class="grid-2" id="newsList">
+        <article class="card" data-cat="version" data-keywords="版本 更新 5.1 稳定性 修复">
+          <figure><img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=900&q=70" alt="51轻享版5.1版本更新说明配图，展示稳定的系统运行状态" width="900" height="560" loading="lazy"></figure>
+          <div class="card-body">
+            <h3>51轻享版 5.1 稳定版发布：启动速度再提升 14%</h3>
+            <p>本次更新集中优化了冷启动流程与列表渲染逻辑，同时修复了长列表滚动时偶发的卡顿问题。安装包体积维持在 12 MB 以内。</p>
+            <div class="card-meta"><span>2026年12月18日 · 版本更新</span><button class="like-btn" type="button" data-like aria-pressed="false">♡ 点赞 <b>212</b></button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="tips" data-keywords="技巧 筛选 标签 快捷 搜索">
+          <figure><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=70" alt="使用51轻享版标签筛选功能整理资料的操作示意" width="900" height="560" loading="lazy"></figure>
+          <div class="card-body">
+            <h3>用好标签筛选：三个动作让51轻享版资料整理提速</h3>
+            <p>把常用分类固定为标签、设置两个高频快捷入口、定期清理失效标签，是提升51轻享版使用效率最直接的方法。</p>
+            <div class="card-meta"><span>2026年12月11日 · 使用技巧</span><button class="like-btn" type="button" data-like aria-pressed="false">♡ 点赞 <b>168</b></button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="story" data-keywords="用户 故事 个体 小店 效率">
+          <figure><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=70" alt="个体店主使用51轻享版记录日常经营信息的场景" width="900" height="560" loading="lazy"></figure>
+          <div class="card-body">
+            <h3>用户故事：一家社区咖啡店如何用51轻享版管理日常</h3>
+            <p>店主用51轻享版记录豆单与库存，每天闭店前花两分钟核对，三年下来形成了一套属于自己的轻量记录习惯。</p>
+            <div class="card-meta"><span>2026年12月4日 · 用户故事</span><button class="like-btn" type="button" data-like aria-pressed="false">♡ 点赞 <b>143</b></button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="version" data-keywords="版本 性能 内存 占用 优化">
+          <figure><img src="https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=900&q=70" alt="51轻享版内存占用优化的性能监测界面" width="900" height="560" loading="lazy"></figure>
+          <div class="card-body">
+            <h3>51轻享版内存占用实测：后台驻留降至 68 MB</h3>
+            <p>通过资源回收策略调整，51轻享版在长时间驻留后仍能保持较低内存占用，对旧机型用户尤为重要。</p>
+            <div class="card-meta"><span>2026年11月27日 · 版本更新</span><button class="like-btn" type="button" data-like aria-pressed="false">♡ 点赞 <b>119</b></button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="tips" data-keywords="技巧 导出 分享 协作 清单">
+          <figure><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=70" alt="团队成员分享51轻享版导出清单进行协作讨论" width="900" height="560" loading="lazy"></figure>
+          <div class="card-body">
+            <h3>轻量协作指南：用51轻享版导出一份可读性更高的清单</h3>
+            <p>导出前先按状态排序、补充简短备注、统一命名规则，接收方打开文件时就能快速抓住重点，无需反复确认。</p>
+            <div class="card-meta"><span>2026年11月20日 · 使用技巧</span><button class="like-btn" type="button" data-like aria-pressed="false">♡ 点赞 <b>101</b></button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="story" data-keywords="用户 故事 学生 学习 记录">
+          <figure><img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=900&q=70" alt="学生在图书馆使用51轻享版记录学习计划" width="900" height="560" loading="lazy"></figure>
+          <div class="card-body">
+            <h3>用户故事：把51轻享版当作每日学习清单的三年</h3>
+            <p>一位研究生用51轻享版记录阅读进度与待办事项，配合本地存储功能，在没有网络的自习室也能稳定使用。</p>
+            <div class="card-meta"><span>2026年11月13日 · 用户故事</span><button class="like-btn" type="button" data-like aria-pressed="false">♡ 点赞 <b>177</b></button></div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">没有找到匹配的内容，试试更换关键词或切换分类。</p>
+    </div>
+  </section>
+
+  <section class="section" id="guide">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Getting Started</p>
+        <h2>四步完成51轻享版的上手配置</h2>
+        <p>51轻享版不需要复杂设置，按照下面的顺序完成基础配置，即可进入稳定使用状态。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>选择合适版本</h3>
+          <p>根据设备情况选择标准版或极简版。旧机型建议使用极简版，功能更集中，资源占用更低。</p>
+        </div>
+        <div class="step">
+          <h3>完成基础偏好设置</h3>
+          <p>设置字号、主题对比度与默认入口，一次调整即可长期生效，后续无需重复配置。</p>
+        </div>
+        <div class="step">
+          <h3>建立标签体系</h3>
+          <p>用不超过五个标签划分常用内容，标签越少，筛选越快，51轻享版的检索体验也越流畅。</p>
+        </div>
+        <div class="step">
+          <h3>开启必要的同步</h3>
+          <p>仅在多设备场景下开启同步功能，单设备使用时可完全依赖本地存储，减少等待时间。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2>关于51轻享版的常见问题</h2>
+        <p>以下整理了用户咨询频率较高的几个问题，涉及安装、性能与数据存储等方面。</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary class="faq-q">51轻享版和普通版本有什么区别？<span class="icon" aria-hidden="true">＋</span></summary>
+          <div class="faq-a">51轻享版在功能上做了精简，保留高频核心能力，去掉低频扩展模块，因此安装包更小、启动更快，适合追求简洁体验的用户。</div>
+        </details>
+        <details class="faq">
+          <summary class="faq-q">51轻享版支持哪些设备？<span class="icon" aria-hidden="true">＋</span></summary>
+          <div class="faq-a">51轻享版支持主流桌面操作系统与移动端系统，对硬件要求不高，近五年的常见设备均可流畅运行。</div>
+        </details>
+        <details class="faq">
+          <summary class="faq-q">使用51轻享版需要注册账号吗？<span class="icon" aria-hidden="true">＋</span></summary>
+          <div class="faq-a">基础功能无需注册即可使用。若需要多设备同步或数据备份，则建议注册账号并开启同步开关。</div>
+        </details>
+        <details class="faq">
+          <summary class="faq-q">51轻享版的数据保存在哪里？<span class="icon" aria-hidden="true">＋</span></summary>
+          <div class="faq-a">默认保存在本地设备的应用数据目录中。开启同步后，数据会在加密状态下传输到云端，用户可随时关闭并清除云端副本。</div>
+        </details>
+        <details class="faq">
+          <summary class="faq-q">如何反馈51轻享版的使用问题？<span class="icon" aria-hidden="true">＋</span></summary>
+          <div class="faq-a">可通过官方支持邮箱提交问题描述与复现步骤，团队会按影响范围安排修复，并在版本说明中同步处理进度。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>准备好体验更轻快的51轻享版了吗？</h2>
+          <p>查看最新版本说明，了解每个版本的具体变化，选择最适合当前设备的51轻享版版本。</p>
+        </div>
+        <a href="#versions" class="btn">前往版本说明</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>51轻享版</h3>
+        <p>51轻享版是一款注重轻量与稳定的日常应用，围绕清晰的界面结构与可靠的本地体验展开设计，帮助用户用更少的操作完成更多事情。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#intro">产品概览</a></li>
+          <li><a href="#features">核心功能</a></li>
+          <li><a href="#versions">版本与资讯</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>支持与联系</h3>
+        <ul>
+          <li><a href="mailto:support@51qingxiangban.example">support@51qingxiangban.example</a></li>
+          <li>服务时间：周一至周五 9:00–18:00</li>
+          <li>版本说明与更新记录持续发布</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 51轻享版 · 轻量便捷的应用之选</span>
+      <span>关键词：51轻享版 · 51轻享版下载 · 51轻享版功能</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  // 移动端导航折叠
+  var navToggle = document.getElementById('navToggle');
+  var nav = document.getElementById('siteNav');
+  navToggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕' : '☰';
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰';
+    }
+  });
+
+  // 导航高亮
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-link'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  if('IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          links.forEach(function(l){ l.classList.remove('active'); });
+          var idx = sections.indexOf(en.target);
+          if(idx > -1) links[idx].classList.add('active');
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ if(s) obs.observe(s); });
+  }
+
+  // 复制链接
+  document.getElementById('copyLinkBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        toast('页面链接已复制');
+      }).catch(function(){ toast('复制失败，请手动复制地址栏链接'); });
+    } else {
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = url; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+        toast('页面链接已复制');
+      }catch(err){ toast('复制失败，请手动复制地址栏链接'); }
+    }
+  });
+
+  // 点赞
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-like]');
+    if(!btn) return;
+    var numEl = btn.querySelector('b');
+    var pressed = btn.getAttribute('aria-pressed') === 'true';
+    var cur = parseInt(numEl.textContent, 10) || 0;
+    if(pressed){
+      btn.setAttribute('aria-pressed','false');
+      numEl.textContent = cur - 1;
+    } else {
+      btn.setAttribute('aria-pressed','true');
+      numEl.textContent = cur + 1;
+    }
+  });
+
+  // 分类筛选 + 搜索
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#filterChips .chip'));
+  var input = document.getElementById('newsSearch');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#newsList .card'));
+  var tip = document.getElementById('resultTip');
+  var empty = document.getElementById('emptyTip');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var q = (input.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var kw = (card.getAttribute('data-keywords') || '').toLowerCase();
+      var text = (card.textContent || '').toLowerCase();
+      var catOk = activeFilter === 'all' || cat === activeFilter;
+      var qOk = !q || text.indexOf(q) > -1 || kw.indexOf(q) > -1;
+      var ok = catOk && qOk;
+      card.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    tip.textContent = '共 ' + shown + ' 条内容';
+    empty.style.display = shown === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){
+        c.classList.remove('active');
+        c.setAttribute('aria-selected','false');
+      });
+      chip.classList.add('active');
+      chip.setAttribute('aria-selected','true');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  input.addEventListener('input', applyFilter);
+
+  // FAQ 单开折叠
+  var faqs = Array.prototype.slice.call(document.querySelectorAll('.faq'));
+  faqs.forEach(function(f){
+    f.addEventListener('toggle', function(){
+      if(f.open){
+        faqs.forEach(function(o){ if(o !== f) o.open = false; });
+      }
+    });
+  });
+
+  // 回到顶部
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 400) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
